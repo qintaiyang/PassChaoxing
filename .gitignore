@@ -1,0 +1,45 @@
+# Python
+__pycache__/
+*.py[cod]
+*.so
+*.egg
+dist/
+build/
+*.egg-info/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Credentials / Sensitive
+credentials.json
+*.key
+*.pem
+*.har
+.env
+
+# Large binary files
+*.apk
+*.dex
+dex/
+dumped_dex/
+*.jar
+*.so.bak
+frida-server*
+
+# Temp / Analysis
+chaoxing_analysis_report.md
+chaoxing_so_detailed_analysis.txt
+EASEMOB_INTEGRATION_GUIDE.md
+*.log
+*.tmp
+
+# License (already exists in repo)
+LICENSE

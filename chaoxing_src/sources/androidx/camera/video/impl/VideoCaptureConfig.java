@@ -1,0 +1,302 @@
+package androidx.camera.video.impl;
+
+import android.util.Range;
+import android.util.Size;
+import androidx.annotation.NonNull;
+import androidx.annotation.RequiresApi;
+import androidx.arch.core.util.Function;
+import androidx.camera.core.CameraSelector;
+import androidx.camera.core.ResolutionSelector;
+import androidx.camera.core.UseCase;
+import androidx.camera.core.impl.C0686c0;
+import androidx.camera.core.impl.C0700j0;
+import androidx.camera.core.impl.C0735v;
+import androidx.camera.core.impl.CaptureConfig;
+import androidx.camera.core.impl.Config;
+import androidx.camera.core.impl.ImageOutputConfig;
+import androidx.camera.core.impl.OptionsBundle;
+import androidx.camera.core.impl.SessionConfig;
+import androidx.camera.core.impl.UseCaseConfig;
+import androidx.camera.core.internal.C0744d;
+import androidx.camera.core.internal.C0745e;
+import androidx.camera.core.internal.C0746f;
+import androidx.camera.core.internal.ThreadConfig;
+import androidx.camera.video.VideoCapture;
+import androidx.camera.video.VideoOutput;
+import androidx.camera.video.internal.encoder.VideoEncoderConfig;
+import androidx.camera.video.internal.encoder.VideoEncoderInfo;
+import java.util.List;
+import java.util.Objects;
+import java.util.Set;
+import java.util.concurrent.Executor;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+@RequiresApi(21)
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes.dex */
+public final class VideoCaptureConfig<T extends VideoOutput> implements UseCaseConfig<VideoCapture<T>>, ImageOutputConfig, ThreadConfig {
+    private final OptionsBundle mConfig;
+    public static final Config.Option<VideoOutput> OPTION_VIDEO_OUTPUT = Config.Option.create("camerax.video.VideoCapture.videoOutput", VideoOutput.class);
+    public static final Config.Option<Function<VideoEncoderConfig, VideoEncoderInfo>> OPTION_VIDEO_ENCODER_INFO_FINDER = Config.Option.create("camerax.video.VideoCapture.videoEncoderInfoFinder", Function.class);
+
+    @Override // androidx.camera.core.internal.ThreadConfig
+    public /* synthetic */ Executor getBackgroundExecutor() {
+        return C0745e.m1372a(this);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ CameraSelector getCameraSelector() {
+        return C0700j0.m1323a(this);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ CaptureConfig.OptionUnpacker getCaptureOptionUnpacker() {
+        return C0700j0.m1325c(this);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ CaptureConfig getDefaultCaptureConfig() {
+        return C0700j0.m1327e(this);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ Size getDefaultResolution() {
+        return C0735v.m1348b(this);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ SessionConfig getDefaultSessionConfig() {
+        return C0700j0.m1329g(this);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ Size getMaxResolution() {
+        return C0735v.m1350d(this);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ ResolutionSelector getResolutionSelector() {
+        return C0735v.m1352f(this);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ SessionConfig.OptionUnpacker getSessionOptionUnpacker() {
+        return C0700j0.m1331i(this);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ List getSupportedResolutions() {
+        return C0735v.m1354h(this);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ int getSurfaceOccupancyPriority() {
+        return C0700j0.m1333k(this);
+    }
+
+    @Override // androidx.camera.core.internal.TargetConfig
+    public /* synthetic */ Class getTargetClass() {
+        return C0744d.m1368a(this);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ Range getTargetFramerate() {
+        return C0700j0.m1335m(this);
+    }
+
+    @Override // androidx.camera.core.internal.TargetConfig
+    public /* synthetic */ String getTargetName() {
+        return C0744d.m1370c(this);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ Size getTargetResolution() {
+        return C0735v.m1357k(this);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ int getTargetRotation() {
+        return C0735v.m1359m(this);
+    }
+
+    @Override // androidx.camera.core.internal.UseCaseEventConfig
+    public /* synthetic */ UseCase.EventCallback getUseCaseEventCallback() {
+        return C0746f.m1374a(this);
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig, androidx.camera.core.impl.Config
+    public /* synthetic */ Object retrieveOption(Config.Option option) {
+        return C0686c0.m1297f(this, option);
+    }
+
+    @Override // androidx.camera.core.internal.ThreadConfig
+    public /* synthetic */ Executor getBackgroundExecutor(Executor executor) {
+        return C0745e.m1373b(this, executor);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ CameraSelector getCameraSelector(CameraSelector cameraSelector) {
+        return C0700j0.m1324b(this, cameraSelector);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ CaptureConfig.OptionUnpacker getCaptureOptionUnpacker(CaptureConfig.OptionUnpacker optionUnpacker) {
+        return C0700j0.m1326d(this, optionUnpacker);
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig
+    @NonNull
+    public Config getConfig() {
+        return this.mConfig;
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ CaptureConfig getDefaultCaptureConfig(CaptureConfig captureConfig) {
+        return C0700j0.m1328f(this, captureConfig);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ Size getDefaultResolution(Size size) {
+        return C0735v.m1349c(this, size);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ SessionConfig getDefaultSessionConfig(SessionConfig sessionConfig) {
+        return C0700j0.m1330h(this, sessionConfig);
+    }
+
+    @Override // androidx.camera.core.impl.ImageInputConfig
+    public int getInputFormat() {
+        return 34;
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ Size getMaxResolution(Size size) {
+        return C0735v.m1351e(this, size);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ ResolutionSelector getResolutionSelector(ResolutionSelector resolutionSelector) {
+        return C0735v.m1353g(this, resolutionSelector);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ SessionConfig.OptionUnpacker getSessionOptionUnpacker(SessionConfig.OptionUnpacker optionUnpacker) {
+        return C0700j0.m1332j(this, optionUnpacker);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ List getSupportedResolutions(List list) {
+        return C0735v.m1355i(this, list);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ int getSurfaceOccupancyPriority(int i11) {
+        return C0700j0.m1334l(this, i11);
+    }
+
+    @Override // androidx.camera.core.internal.TargetConfig
+    public /* synthetic */ Class getTargetClass(Class cls) {
+        return C0744d.m1369b(this, cls);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ Range getTargetFramerate(Range range) {
+        return C0700j0.m1336n(this, range);
+    }
+
+    @Override // androidx.camera.core.internal.TargetConfig
+    public /* synthetic */ String getTargetName(String str) {
+        return C0744d.m1371d(this, str);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ Size getTargetResolution(Size size) {
+        return C0735v.m1358l(this, size);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ int getTargetRotation(int i11) {
+        return C0735v.m1360n(this, i11);
+    }
+
+    @Override // androidx.camera.core.internal.UseCaseEventConfig
+    public /* synthetic */ UseCase.EventCallback getUseCaseEventCallback(UseCase.EventCallback eventCallback) {
+        return C0746f.m1375b(this, eventCallback);
+    }
+
+    @NonNull
+    public Function<VideoEncoderConfig, VideoEncoderInfo> getVideoEncoderInfoFinder() {
+        Function<VideoEncoderConfig, VideoEncoderInfo> function = (Function) retrieveOption(OPTION_VIDEO_ENCODER_INFO_FINDER);
+        Objects.requireNonNull(function);
+        return function;
+    }
+
+    @NonNull
+    public T getVideoOutput() {
+        return (T) retrieveOption(OPTION_VIDEO_OUTPUT);
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig, androidx.camera.core.impl.Config
+    public /* synthetic */ Object retrieveOption(Config.Option option, Object obj) {
+        return C0686c0.m1298g(this, option, obj);
+    }
+
+    public VideoCaptureConfig(@NonNull OptionsBundle optionsBundle) {
+        this.mConfig = optionsBundle;
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig, androidx.camera.core.impl.Config
+    public /* synthetic */ boolean containsOption(Config.Option option) {
+        return C0686c0.m1292a(this, option);
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig, androidx.camera.core.impl.Config
+    public /* synthetic */ void findOptions(String str, Config.OptionMatcher optionMatcher) {
+        C0686c0.m1293b(this, str, optionMatcher);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ int getAppTargetRotation(int i11) {
+        return C0735v.m1347a(this, i11);
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig, androidx.camera.core.impl.Config
+    public /* synthetic */ Config.OptionPriority getOptionPriority(Config.Option option) {
+        return C0686c0.m1294c(this, option);
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig, androidx.camera.core.impl.Config
+    public /* synthetic */ Set getPriorities(Config.Option option) {
+        return C0686c0.m1295d(this, option);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ int getTargetAspectRatio() {
+        return C0735v.m1356j(this);
+    }
+
+    @Override // androidx.camera.core.impl.ImageOutputConfig
+    public /* synthetic */ boolean hasTargetAspectRatio() {
+        return C0735v.m1361o(this);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ boolean isHigResolutionDisabled(boolean z11) {
+        return C0700j0.m1337o(this, z11);
+    }
+
+    @Override // androidx.camera.core.impl.UseCaseConfig
+    public /* synthetic */ boolean isZslDisabled(boolean z11) {
+        return C0700j0.m1338p(this, z11);
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig, androidx.camera.core.impl.Config
+    public /* synthetic */ Set listOptions() {
+        return C0686c0.m1296e(this);
+    }
+
+    @Override // androidx.camera.core.impl.ReadableConfig, androidx.camera.core.impl.Config
+    public /* synthetic */ Object retrieveOptionWithPriority(Config.Option option, Config.OptionPriority optionPriority) {
+        return C0686c0.m1299h(this, option, optionPriority);
+    }
+}

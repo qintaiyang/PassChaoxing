@@ -1,0 +1,10 @@
+package q50;
+
+import kotlin.InterfaceC36764z;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* renamed from: q50.u */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes10.dex */
+public interface InterfaceC39219u<P1, P2, P3, P4, P5, P6, P7, R> extends InterfaceC36764z<R> {
+    R invoke(P1 p12, P2 p22, P3 p32, P4 p42, P5 p52, P6 p62, P7 p72);
+}

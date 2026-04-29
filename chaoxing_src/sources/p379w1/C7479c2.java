@@ -1,0 +1,163 @@
+package p379w1;
+
+import com.alibaba.fastjson2.JSONWriter;
+import java.lang.reflect.Type;
+import java.util.List;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* renamed from: w1.c2 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes3.dex */
+public class C7479c2<T> extends C7585p2<T> {
+
+    /* renamed from: A */
+    public final AbstractC7494e f23184A;
+
+    /* renamed from: B */
+    public final AbstractC7494e f23185B;
+
+    /* renamed from: C */
+    public final AbstractC7494e f23186C;
+
+    /* renamed from: D */
+    public final AbstractC7494e f23187D;
+
+    /* renamed from: E */
+    public final AbstractC7494e f23188E;
+
+    /* renamed from: F */
+    public final AbstractC7494e f23189F;
+
+    /* renamed from: G */
+    public final AbstractC7494e f23190G;
+
+    /* renamed from: H */
+    public final AbstractC7494e f23191H;
+
+    /* renamed from: y */
+    public final AbstractC7494e f23192y;
+
+    /* renamed from: z */
+    public final AbstractC7494e f23193z;
+
+    public C7479c2(Class cls, long j9, AbstractC7494e[] abstractC7494eArr) {
+        super(cls, j9, abstractC7494eArr);
+        this.f23192y = abstractC7494eArr[0];
+        this.f23193z = abstractC7494eArr[1];
+        this.f23184A = abstractC7494eArr[2];
+        this.f23185B = abstractC7494eArr[3];
+        this.f23186C = abstractC7494eArr[4];
+        this.f23187D = abstractC7494eArr[5];
+        this.f23188E = abstractC7494eArr[6];
+        this.f23189F = abstractC7494eArr[7];
+        this.f23190G = abstractC7494eArr[8];
+        this.f23191H = abstractC7494eArr[9];
+    }
+
+    @Override // p379w1.C7585p2, p379w1.InterfaceC7577o2
+    /* renamed from: N */
+    public final AbstractC7494e mo6496N(long j9) {
+        AbstractC7494e abstractC7494e = this.f23192y;
+        if (j9 == abstractC7494e.f23252j) {
+            return abstractC7494e;
+        }
+        AbstractC7494e abstractC7494e2 = this.f23193z;
+        if (j9 == abstractC7494e2.f23252j) {
+            return abstractC7494e2;
+        }
+        AbstractC7494e abstractC7494e3 = this.f23184A;
+        if (j9 == abstractC7494e3.f23252j) {
+            return abstractC7494e3;
+        }
+        AbstractC7494e abstractC7494e4 = this.f23185B;
+        if (j9 == abstractC7494e4.f23252j) {
+            return abstractC7494e4;
+        }
+        AbstractC7494e abstractC7494e5 = this.f23186C;
+        if (j9 == abstractC7494e5.f23252j) {
+            return abstractC7494e5;
+        }
+        AbstractC7494e abstractC7494e6 = this.f23187D;
+        if (j9 == abstractC7494e6.f23252j) {
+            return abstractC7494e6;
+        }
+        AbstractC7494e abstractC7494e7 = this.f23188E;
+        if (j9 == abstractC7494e7.f23252j) {
+            return abstractC7494e7;
+        }
+        AbstractC7494e abstractC7494e8 = this.f23189F;
+        if (j9 == abstractC7494e8.f23252j) {
+            return abstractC7494e8;
+        }
+        AbstractC7494e abstractC7494e9 = this.f23190G;
+        if (j9 == abstractC7494e9.f23252j) {
+            return abstractC7494e9;
+        }
+        AbstractC7494e abstractC7494e10 = this.f23191H;
+        if (j9 == abstractC7494e10.f23252j) {
+            return abstractC7494e10;
+        }
+        return null;
+    }
+
+    @Override // p379w1.C7585p2, p379w1.InterfaceC7577o2
+    /* renamed from: c */
+    public void mo6499c(JSONWriter jSONWriter, Object obj, Object obj2, Type type, long j9) {
+        long jM6990f0 = this.f23465p | j9 | jSONWriter.m6990f0();
+        boolean z9 = (JSONWriter.Feature.BeanToArray.mask & jM6990f0) != 0;
+        if (jSONWriter.mo7044w0()) {
+            if (z9) {
+                mo6507z(jSONWriter, obj, obj2, type, j9);
+                return;
+            } else {
+                mo6503m(jSONWriter, obj, obj2, type, j9);
+                return;
+            }
+        }
+        if (z9) {
+            mo6493H(jSONWriter, obj, obj2, type, j9 | this.f23465p);
+            return;
+        }
+        if (!this.f23469t) {
+            if ((JSONWriter.Feature.ErrorOnNoneSerializable.mask & jM6990f0) != 0) {
+                m25074a();
+                return;
+            } else if ((jM6990f0 & JSONWriter.Feature.IgnoreNoneSerializable.mask) != 0) {
+                jSONWriter.mo6995g2();
+                return;
+            }
+        }
+        if (mo6491F(jSONWriter)) {
+            mo6489C(jSONWriter, obj, obj2, type, 0L);
+            return;
+        }
+        jSONWriter.mo6994g1();
+        if (((this.f23465p | j9) & JSONWriter.Feature.WriteClassName.mask) != 0 || jSONWriter.m6948F0(obj, j9)) {
+            mo6492G(jSONWriter);
+        }
+        this.f23192y.mo24936q(jSONWriter, obj);
+        this.f23193z.mo24936q(jSONWriter, obj);
+        this.f23184A.mo24936q(jSONWriter, obj);
+        this.f23185B.mo24936q(jSONWriter, obj);
+        this.f23186C.mo24936q(jSONWriter, obj);
+        this.f23187D.mo24936q(jSONWriter, obj);
+        this.f23188E.mo24936q(jSONWriter, obj);
+        this.f23189F.mo24936q(jSONWriter, obj);
+        this.f23190G.mo24936q(jSONWriter, obj);
+        this.f23191H.mo24936q(jSONWriter, obj);
+        jSONWriter.mo6999i();
+    }
+
+    public C7479c2(Class<T> cls, String str, String str2, long j9, List<AbstractC7494e> list) {
+        super(cls, str, str2, j9, list);
+        this.f23192y = list.get(0);
+        this.f23193z = list.get(1);
+        this.f23184A = list.get(2);
+        this.f23185B = list.get(3);
+        this.f23186C = list.get(4);
+        this.f23187D = list.get(5);
+        this.f23188E = list.get(6);
+        this.f23189F = list.get(7);
+        this.f23190G = list.get(8);
+        this.f23191H = list.get(9);
+    }
+}

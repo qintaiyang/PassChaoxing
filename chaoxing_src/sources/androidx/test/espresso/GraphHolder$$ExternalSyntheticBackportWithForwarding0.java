@@ -1,0 +1,18 @@
+package androidx.test.espresso;
+
+import androidx.camera.view.C0959k;
+import java.util.concurrent.atomic.AtomicReference;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes.dex */
+public final /* synthetic */ class GraphHolder$$ExternalSyntheticBackportWithForwarding0 {
+    /* renamed from: m */
+    public static /* synthetic */ boolean m2161m(AtomicReference atomicReference, Object obj, Object obj2) {
+        while (!C0959k.m1530a(atomicReference, obj, obj2)) {
+            if (atomicReference.get() != obj) {
+                return false;
+            }
+        }
+        return true;
+    }
+}

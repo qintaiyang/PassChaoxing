@@ -1,0 +1,292 @@
+package com.alibaba.fastjson2.reader;
+
+import com.alibaba.fastjson2.C3873i;
+import com.alibaba.fastjson2.InterfaceC3877j;
+import com.alibaba.fastjson2.JSONException;
+import com.alibaba.fastjson2.JSONReader;
+import com.alibaba.fastjson2.schema.JSONSchema;
+import com.alibaba.fastjson2.util.C4237b0;
+import com.alibaba.fastjson2.util.C4275u0;
+import java.lang.reflect.Type;
+import java.util.function.Function;
+import java.util.function.Supplier;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* renamed from: com.alibaba.fastjson2.reader.m3 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes3.dex */
+public class C4056m3<T> extends C4155v3<T> {
+
+    /* renamed from: A */
+    public InterfaceC4144u3 f8369A;
+
+    /* renamed from: B */
+    public InterfaceC4144u3 f8370B;
+
+    /* renamed from: u */
+    public final AbstractC4030k f8371u;
+
+    /* renamed from: v */
+    public final AbstractC4030k f8372v;
+
+    /* renamed from: w */
+    public final long f8373w;
+
+    /* renamed from: x */
+    public final long f8374x;
+
+    /* renamed from: y */
+    public final long f8375y;
+
+    /* renamed from: z */
+    public final long f8376z;
+
+    public C4056m3(Class cls, long j11, JSONSchema jSONSchema, Supplier<T> supplier, Function function, AbstractC4030k abstractC4030k, AbstractC4030k abstractC4030k2) {
+        this(cls, null, null, j11, jSONSchema, supplier, function, abstractC4030k, abstractC4030k2);
+    }
+
+    @Override // com.alibaba.fastjson2.reader.AbstractC3955d5, com.alibaba.fastjson2.reader.InterfaceC4144u3
+    /* renamed from: O */
+    public T mo9753O(JSONReader jSONReader) {
+        return mo9758e(jSONReader, null, null, this.f8056e);
+    }
+
+    public C4056m3(Class cls, String str, String str2, long j11, JSONSchema jSONSchema, Supplier<T> supplier, Function function, AbstractC4030k... abstractC4030kArr) {
+        super(cls, str, str2, j11, jSONSchema, supplier, function, abstractC4030kArr);
+        AbstractC4030k abstractC4030k = abstractC4030kArr[0];
+        this.f8371u = abstractC4030k;
+        AbstractC4030k abstractC4030k2 = abstractC4030kArr[1];
+        this.f8372v = abstractC4030k2;
+        this.f8373w = abstractC4030k.f8281m;
+        this.f8375y = abstractC4030k.f8282n;
+        this.f8374x = abstractC4030k2.f8281m;
+        this.f8376z = abstractC4030k2.f8282n;
+        if (abstractC4030k.m10884F()) {
+            this.f8059h = abstractC4030k;
+        }
+        if (abstractC4030k2.m10884F()) {
+            this.f8059h = abstractC4030k2;
+        }
+        this.f8060i = (abstractC4030k.f8277i == null && abstractC4030k2.f8277i == null) ? false : true;
+    }
+
+    @Override // com.alibaba.fastjson2.reader.C4155v3, com.alibaba.fastjson2.reader.AbstractC3955d5, com.alibaba.fastjson2.reader.InterfaceC4144u3
+    /* renamed from: K */
+    public T mo9751K(JSONReader jSONReader, Type type, Object obj, long j11) {
+        Object objAllocateInstance;
+        if (!this.f8061j) {
+            jSONReader.m10134o0(this.f8053b);
+        }
+        InterfaceC4144u3 interfaceC4144u3Mo10122l0 = jSONReader.mo10122l0(this.f8053b, this.f8058g, this.f8056e | j11);
+        if (interfaceC4144u3Mo10122l0 != null && interfaceC4144u3Mo10122l0.mo9759f() != this.f8053b) {
+            return (T) interfaceC4144u3Mo10122l0.mo9751K(jSONReader, type, obj, j11);
+        }
+        if (jSONReader.mo10049L0()) {
+            T t11 = (T) this.f8054c.get();
+            if (this.f8060i) {
+                mo10777j(t11);
+            }
+            int iMo10141p3 = jSONReader.mo10141p3();
+            if (iMo10141p3 > 0) {
+                this.f8371u.mo10688I(jSONReader, t11);
+                if (iMo10141p3 > 1) {
+                    this.f8372v.mo10688I(jSONReader, t11);
+                    for (int i11 = 2; i11 < iMo10141p3; i11++) {
+                        jSONReader.mo10137o3();
+                    }
+                }
+            }
+            Function function = this.f8055d;
+            return function != null ? (T) function.apply(t11) : t11;
+        }
+        if (!jSONReader.mo10116j1(InterfaceC3877j.a.f7839k)) {
+            throw new JSONException(jSONReader.mo10047K0("expect object, but " + C3873i.m10555M(jSONReader.mo10037F0())));
+        }
+        Supplier<T> supplier = this.f8054c;
+        if (supplier != null) {
+            objAllocateInstance = (T) supplier.get();
+        } else if (!C4237b0.f8814h || ((jSONReader.m10153t0().m10184j() | j11) & JSONReader.Feature.FieldBased.mask) == 0) {
+            objAllocateInstance = null;
+        } else {
+            try {
+                objAllocateInstance = C4275u0.f8948a.allocateInstance(this.f8053b);
+            } catch (InstantiationException e11) {
+                throw new JSONException(jSONReader.mo10047K0("create instance error"), e11);
+            }
+        }
+        if (objAllocateInstance != null && this.f8060i) {
+            mo10777j(objAllocateInstance);
+        }
+        while (!jSONReader.mo10116j1((byte) -91)) {
+            long jMo10136o2 = jSONReader.mo10136o2();
+            if (jMo10136o2 != 0) {
+                if (jMo10136o2 == this.f8373w) {
+                    this.f8371u.mo10688I(jSONReader, objAllocateInstance);
+                } else if (jMo10136o2 == this.f8374x) {
+                    this.f8372v.mo10714L(jSONReader, objAllocateInstance);
+                } else {
+                    if (jSONReader.m10099e1(this.f8056e | j11)) {
+                        long jMo10171z0 = jSONReader.mo10171z0();
+                        if (jMo10171z0 == this.f8375y) {
+                            this.f8371u.mo10714L(jSONReader, objAllocateInstance);
+                        } else if (jMo10171z0 == this.f8376z) {
+                            this.f8372v.mo10714L(jSONReader, objAllocateInstance);
+                        }
+                    }
+                    m10778l(jSONReader, objAllocateInstance);
+                }
+            }
+        }
+        Function function2 = this.f8055d;
+        if (function2 != null) {
+            objAllocateInstance = (T) function2.apply(objAllocateInstance);
+        }
+        JSONSchema jSONSchema = this.f8062k;
+        if (jSONSchema != null) {
+            jSONSchema.m11018j(objAllocateInstance);
+        }
+        return (T) objAllocateInstance;
+    }
+
+    @Override // com.alibaba.fastjson2.reader.C4155v3, com.alibaba.fastjson2.reader.AbstractC3955d5, com.alibaba.fastjson2.reader.InterfaceC4144u3
+    /* renamed from: S */
+    public T mo9756S(JSONReader jSONReader, Type type, Object obj, long j11) {
+        if (!this.f8061j) {
+            jSONReader.m10134o0(this.f8053b);
+        }
+        InterfaceC4144u3 interfaceC4144u3M10776h = m10776h(jSONReader, this.f8053b, this.f8056e | j11);
+        if (interfaceC4144u3M10776h != null && interfaceC4144u3M10776h != this && interfaceC4144u3M10776h.mo9759f() != this.f8053b) {
+            return (T) interfaceC4144u3M10776h.mo9756S(jSONReader, type, obj, j11);
+        }
+        T t11 = (T) this.f8054c.get();
+        int iMo10141p3 = jSONReader.mo10141p3();
+        if (iMo10141p3 > 0) {
+            this.f8371u.mo10688I(jSONReader, t11);
+            if (iMo10141p3 > 1) {
+                this.f8372v.mo10688I(jSONReader, t11);
+                for (int i11 = 2; i11 < iMo10141p3; i11++) {
+                    jSONReader.mo10137o3();
+                }
+            }
+        }
+        Function function = this.f8055d;
+        return function != null ? (T) function.apply(t11) : t11;
+    }
+
+    /* JADX WARN: Multi-variable type inference failed */
+    /* JADX WARN: Removed duplicated region for block: B:71:0x0128  */
+    @Override // com.alibaba.fastjson2.reader.AbstractC3955d5, com.alibaba.fastjson2.reader.InterfaceC4144u3
+    /* renamed from: e */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+    */
+    public T mo9758e(JSONReader jSONReader, Type type, Object obj, long j11) {
+        if (!this.f8061j) {
+            jSONReader.m10134o0(this.f8053b);
+        }
+        if (jSONReader.mo10062S0()) {
+            return (T) mo9751K(jSONReader, type, obj, j11);
+        }
+        if (jSONReader.mo10139p1()) {
+            jSONReader.mo10119k1(',');
+            return null;
+        }
+        long jM10138p0 = jSONReader.m10138p0(this.f8056e | j11);
+        if (jSONReader.mo10049L0()) {
+            if ((JSONReader.Feature.SupportArrayToBean.mask & jM10138p0) == 0) {
+                return (T) m10779m(jSONReader, type, obj, jM10138p0);
+            }
+            jSONReader.mo10106g1();
+            T t11 = (T) this.f8054c.get();
+            if (this.f8060i) {
+                mo10777j(t11);
+            }
+            this.f8371u.mo10688I(jSONReader, t11);
+            this.f8372v.mo10688I(jSONReader, t11);
+            if (jSONReader.m10126m0() != ']') {
+                throw new JSONException(jSONReader.mo10047K0("array to bean end error"));
+            }
+            jSONReader.mo10106g1();
+            return t11;
+        }
+        jSONReader.mo10119k1('{');
+        Object obj2 = this.f8054c.get();
+        if (this.f8060i) {
+            mo10777j(obj2);
+        }
+        int i11 = 0;
+        while (true) {
+            if (jSONReader.mo10119k1('}')) {
+                break;
+            }
+            long jMo10136o2 = jSONReader.mo10136o2();
+            if (i11 == 0 && jMo10136o2 == InterfaceC4144u3.f8626a) {
+                long jMo10108g3 = jSONReader.mo10108g3();
+                JSONReader.C3837b c3837bM10153t0 = jSONReader.m10153t0();
+                InterfaceC4144u3 interfaceC4144u3M10187m = c3837bM10153t0.m10187m(jMo10108g3);
+                if ((interfaceC4144u3M10187m != null || (interfaceC4144u3M10187m = c3837bM10153t0.m10188n(jSONReader.mo10033D0(), this.f8053b)) != null) && interfaceC4144u3M10187m != this) {
+                    obj2 = (T) interfaceC4144u3M10187m.mo9758e(jSONReader, type, obj, j11);
+                    break;
+                }
+            } else if (jMo10136o2 == this.f8373w) {
+                this.f8371u.mo10688I(jSONReader, obj2);
+            } else if (jMo10136o2 == this.f8374x) {
+                this.f8372v.mo10688I(jSONReader, obj2);
+            } else if (jSONReader.m10099e1(this.f8056e | j11)) {
+                long jMo10171z0 = jSONReader.mo10171z0();
+                if (jMo10171z0 == this.f8375y) {
+                    this.f8371u.mo10688I(jSONReader, obj2);
+                } else if (jMo10171z0 == this.f8376z) {
+                    this.f8372v.mo10688I(jSONReader, obj2);
+                } else {
+                    m10778l(jSONReader, obj2);
+                }
+            }
+            i11++;
+        }
+        jSONReader.mo10119k1(',');
+        Function function = this.f8055d;
+        if (function != null) {
+            try {
+                obj2 = (T) function.apply(obj2);
+            } catch (IllegalStateException e11) {
+                throw new JSONException(jSONReader.mo10047K0("build object error"), e11);
+            }
+        }
+        JSONSchema jSONSchema = this.f8062k;
+        if (jSONSchema != null) {
+            jSONSchema.m11018j(obj2);
+        }
+        return (T) obj2;
+    }
+
+    @Override // com.alibaba.fastjson2.reader.C4155v3, com.alibaba.fastjson2.reader.AbstractC3955d5
+    /* renamed from: j */
+    public void mo10777j(T t11) {
+        this.f8371u.m10886m(t11);
+        this.f8372v.m10886m(t11);
+    }
+
+    @Override // com.alibaba.fastjson2.reader.C4155v3, com.alibaba.fastjson2.reader.AbstractC3955d5, com.alibaba.fastjson2.reader.InterfaceC4144u3
+    /* renamed from: k */
+    public AbstractC4030k mo9762k(long j11) {
+        if (j11 == this.f8373w) {
+            return this.f8371u;
+        }
+        if (j11 == this.f8374x) {
+            return this.f8372v;
+        }
+        return null;
+    }
+
+    @Override // com.alibaba.fastjson2.reader.C4155v3, com.alibaba.fastjson2.reader.AbstractC3955d5, com.alibaba.fastjson2.reader.InterfaceC4144u3
+    /* renamed from: n */
+    public AbstractC4030k mo9763n(long j11) {
+        if (j11 == this.f8375y) {
+            return this.f8371u;
+        }
+        if (j11 == this.f8376z) {
+            return this.f8372v;
+        }
+        return null;
+    }
+}

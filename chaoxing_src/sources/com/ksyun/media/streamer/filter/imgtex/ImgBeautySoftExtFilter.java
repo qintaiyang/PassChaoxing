@@ -1,0 +1,32 @@
+package com.ksyun.media.streamer.filter.imgtex;
+
+import android.opengl.GLES20;
+import com.ksyun.media.streamer.framework.ImgTexFormat;
+import com.ksyun.media.streamer.util.gles.GLRender;
+import com.ksyun.media.streamer.util.gles.GlUtil;
+import java.nio.FloatBuffer;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes8.dex */
+public class ImgBeautySoftExtFilter extends ImgTexFilter {
+
+    /* renamed from: a */
+    private ImgTexFormat f107671a;
+
+    public ImgBeautySoftExtFilter(GLRender gLRender) {
+        super(gLRender, "uniform mat4 uTexMatrix;\nattribute vec4 aPosition;\nattribute vec4 aTextureCoord;\nvarying vec2 vTextureCoord;\nvoid main() {\n    gl_Position = aPosition;\n    vTextureCoord = (uTexMatrix * aTextureCoord).xy;\n}\n", 7);
+    }
+
+    @Override // com.ksyun.media.streamer.filter.imgtex.ImgTexFilter
+    public void onFormatChanged(ImgTexFormat imgTexFormat) {
+        this.f107671a = imgTexFormat;
+    }
+
+    @Override // com.ksyun.media.streamer.filter.imgtex.ImgTexFilter
+    public void onInitialized() {
+        int uniformLocation = getUniformLocation("singleStepOffset");
+        ImgTexFormat imgTexFormat = this.f107671a;
+        GLES20.glUniform2fv(uniformLocation, 1, FloatBuffer.wrap(new float[]{2.0f / imgTexFormat.width, 2.0f / imgTexFormat.height}));
+        GlUtil.checkGlError("glUniform2fv");
+    }
+}

@@ -1,0 +1,32 @@
+package com.huawei.hms.feature.dynamic.p307e;
+
+import android.content.Context;
+import android.os.Bundle;
+import com.huawei.hms.common.util.Logger;
+import com.huawei.hms.feature.dynamic.DynamicModule;
+import com.huawei.hms.feature.dynamic.InterfaceC27329b;
+import com.xiaomi.mipush.sdk.Constants;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* renamed from: com.huawei.hms.feature.dynamic.e.d */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes8.dex */
+public class C27335d implements DynamicModule.VersionPolicy {
+
+    /* renamed from: a */
+    public static final String f103016a = "d";
+
+    @Override // com.huawei.hms.feature.dynamic.DynamicModule.VersionPolicy
+    public Bundle getModuleInfo(Context context, String str) throws IllegalAccessException, NoSuchFieldException, ClassNotFoundException, IllegalArgumentException, DynamicModule.LoadingException {
+        Bundle remoteModuleInfo = DynamicModule.getRemoteModuleInfo(context, str);
+        Bundle localModuleInfo = DynamicModule.getLocalModuleInfo(context, str);
+        String str2 = f103016a;
+        Logger.m109755i(str2, "The version of remote module " + str + Constants.COLON_SEPARATOR + remoteModuleInfo.getInt(InterfaceC27329b.f102989k));
+        Logger.m109755i(str2, "The version of local module " + str + Constants.COLON_SEPARATOR + localModuleInfo.getInt(InterfaceC27329b.f102990l));
+        if (remoteModuleInfo.getInt(InterfaceC27329b.f102989k) >= localModuleInfo.getInt(InterfaceC27329b.f102990l)) {
+            Logger.m109755i(str2, "Choose remote module info.");
+            return remoteModuleInfo;
+        }
+        Logger.m109755i(str2, "Choose local module info.");
+        return localModuleInfo;
+    }
+}

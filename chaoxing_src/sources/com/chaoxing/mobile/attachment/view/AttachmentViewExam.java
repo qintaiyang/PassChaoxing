@@ -1,0 +1,141 @@
+package com.chaoxing.mobile.attachment.view;
+
+import android.content.Context;
+import android.graphics.drawable.Drawable;
+import android.text.TextUtils;
+import android.util.AttributeSet;
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.TextView;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import com.chaoxing.mobile.attachment.Attachment;
+import com.chaoxing.mobile.attachment.C8279R;
+import com.chaoxing.mobile.attachment.model.AttCourseCeyan;
+import com.chaoxing.mobile.attachment.view.AttachmentView;
+import com.makeramen.roundedimageview.RoundedImageView;
+import com.networkbench.agent.impl.instrumentation.NBSActionInstrumentation;
+import com.networkbench.agent.impl.instrumentation.NBSInstrumented;
+import ie.C33962h;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes4.dex */
+public class AttachmentViewExam extends AttachmentView {
+
+    /* renamed from: m */
+    public RoundedImageView f27254m;
+
+    /* renamed from: n */
+    public TextView f27255n;
+
+    /* renamed from: o */
+    public View f27256o;
+
+    /* renamed from: p */
+    public ViewGroup f27257p;
+
+    /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+    @NBSInstrumented
+    /* renamed from: com.chaoxing.mobile.attachment.view.AttachmentViewExam$a */
+    public class ViewOnClickListenerC8382a implements View.OnClickListener {
+        public ViewOnClickListenerC8382a() {
+        }
+
+        @Override // android.view.View.OnClickListener
+        public void onClick(View view) {
+            NBSActionInstrumentation.onClickEventEnter(view);
+            AttachmentViewExam attachmentViewExam = AttachmentViewExam.this;
+            AttachmentView.InterfaceC8346d interfaceC8346d = attachmentViewExam.f27113b;
+            if (interfaceC8346d != null) {
+                interfaceC8346d.mo31896b(attachmentViewExam.f27118g);
+            }
+            NBSActionInstrumentation.onClickEventExit();
+        }
+    }
+
+    /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+    @NBSInstrumented
+    /* renamed from: com.chaoxing.mobile.attachment.view.AttachmentViewExam$b */
+    public class ViewOnClickListenerC8383b implements View.OnClickListener {
+        public ViewOnClickListenerC8383b() {
+        }
+
+        @Override // android.view.View.OnClickListener
+        public void onClick(View view) {
+            NBSActionInstrumentation.onClickEventEnter(view);
+            AttachmentViewExam.this.m31892d();
+            NBSActionInstrumentation.onClickEventExit();
+        }
+    }
+
+    public AttachmentViewExam(@NonNull Context context) {
+        this(context, null);
+    }
+
+    public AttachmentViewExam(@NonNull Context context, @Nullable AttributeSet attributeSet) {
+        this(context, attributeSet, 0);
+    }
+
+    @Override // com.chaoxing.mobile.attachment.view.AttachmentView
+    public View getAttTitleView() {
+        return this.f27255n;
+    }
+
+    @Override // com.chaoxing.mobile.attachment.view.AttachmentView
+    /* renamed from: h */
+    public void mo31886h() {
+        Attachment attachment = this.f27118g;
+        if (attachment == null || attachment.getAttachmentType() != 34 || this.f27118g.getAtt_course_ceyan() == null) {
+            mo31894f();
+            return;
+        }
+        AttCourseCeyan att_course_ceyan = this.f27118g.getAtt_course_ceyan();
+        String title = att_course_ceyan.getTitle();
+        String logo = att_course_ceyan.getLogo();
+        if (TextUtils.isEmpty(logo)) {
+            this.f27254m.setVisibility(8);
+        } else {
+            C33962h.m137152a(getContext(), logo, this.f27254m);
+        }
+        this.f27255n.setText(title);
+        setClickable(true);
+        if (isClickable()) {
+            setOnClickListener(new ViewOnClickListenerC8382a());
+        }
+        if (this.f27116e == 1) {
+            this.f27256o.setVisibility(0);
+            this.f27256o.setOnClickListener(new ViewOnClickListenerC8383b());
+        } else {
+            this.f27256o.setVisibility(8);
+            this.f27256o.setOnClickListener(null);
+        }
+        m31895g(this.f27256o, this.f27257p);
+    }
+
+    public AttachmentViewExam(@NonNull Context context, @Nullable AttributeSet attributeSet, int i11) {
+        super(context, attributeSet, i11);
+        m31932i();
+    }
+
+    /* renamed from: i */
+    private void m31932i() {
+        LayoutInflater.from(getContext()).inflate(C8279R.layout.lib_attachment_view_exam, (ViewGroup) this, true);
+        this.f27254m = (RoundedImageView) findViewById(C8279R.id.ivExamHeader);
+        this.f27255n = (TextView) findViewById(C8279R.id.tvExamTitle);
+        this.f27256o = findViewById(C8279R.id.iv_remove);
+        this.f27257p = (ViewGroup) findViewById(C8279R.id.rlContentContainer);
+    }
+
+    @Override // com.chaoxing.mobile.attachment.view.AttachmentView
+    /* renamed from: f */
+    public void mo31894f() {
+        super.mo31894f();
+        setOnClickListener(null);
+    }
+
+    @Override // com.chaoxing.mobile.attachment.view.AttachmentView
+    public void setAttBackground(Drawable drawable) {
+        setBackground(drawable);
+    }
+}

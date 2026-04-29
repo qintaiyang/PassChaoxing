@@ -1,0 +1,284 @@
+package androidx.sqlite.p003db;
+
+import android.content.Context;
+import android.database.sqlite.SQLiteDatabase;
+import android.database.sqlite.SQLiteException;
+import android.util.Log;
+import android.util.Pair;
+import java.io.Closeable;
+import java.io.File;
+import java.io.IOException;
+import java.util.Iterator;
+import java.util.List;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.f0;
+import kotlin.jvm.internal.t0;
+import kotlin.text.g0;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+import p50.g;
+import p50.o;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes.dex */
+public interface SupportSQLiteOpenHelper extends Closeable {
+
+    /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+    @t0({"SMAP\nSupportSQLiteOpenHelper.android.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SupportSQLiteOpenHelper.android.kt\nandroidx/sqlite/db/SupportSQLiteOpenHelper$Callback\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n+ 3 _Collections.kt\nkotlin/collections/CollectionsKt___CollectionsKt\n+ 4 Strings.kt\nkotlin/text/StringsKt__StringsKt\n*L\n1#1,366:1\n1#2:367\n1863#3,2:368\n108#4:370\n80#4,22:371\n*S KotlinDebug\n*F\n+ 1 SupportSQLiteOpenHelper.android.kt\nandroidx/sqlite/db/SupportSQLiteOpenHelper$Callback\n*L\n220#1:368,2\n228#1:370\n228#1:371,22\n*E\n"})
+    public static abstract class Callback {
+
+        @NotNull
+        public static final Companion Companion = new Companion(null);
+
+        @NotNull
+        private static final String TAG = "SupportSQLite";
+
+        @g
+        public final int version;
+
+        /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+        public static final class Companion {
+            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                this();
+            }
+
+            private Companion() {
+            }
+        }
+
+        public abstract void onCreate(@NotNull SupportSQLiteDatabase supportSQLiteDatabase);
+
+        public abstract void onUpgrade(@NotNull SupportSQLiteDatabase supportSQLiteDatabase, int i9, int i10);
+
+        private final void deleteDatabaseFile(String str) {
+            if (g0.c2(str, ":memory:", true)) {
+                return;
+            }
+            int length = str.length() - 1;
+            int i9 = 0;
+            boolean z9 = false;
+            while (i9 <= length) {
+                boolean z10 = f0.t(str.charAt(!z9 ? i9 : length), 32) <= 0;
+                if (z9) {
+                    if (!z10) {
+                        break;
+                    } else {
+                        length--;
+                    }
+                } else if (z10) {
+                    i9++;
+                } else {
+                    z9 = true;
+                }
+            }
+            if (str.subSequence(i9, length + 1).toString().length() == 0) {
+                return;
+            }
+            Log.w(TAG, "deleting the database file: " + str);
+            try {
+                SQLiteDatabase.deleteDatabase(new File(str));
+            } catch (Exception e10) {
+                Log.w(TAG, "delete failed: ", e10);
+            }
+        }
+
+        public void onConfigure(@NotNull SupportSQLiteDatabase supportSQLiteDatabase) {
+            f0.p(supportSQLiteDatabase, "db");
+        }
+
+        public void onCorruption(@NotNull SupportSQLiteDatabase supportSQLiteDatabase) {
+            f0.p(supportSQLiteDatabase, "db");
+            Log.e(TAG, "Corruption reported by sqlite on database: " + supportSQLiteDatabase + ".path");
+            if (!supportSQLiteDatabase.isOpen()) {
+                String path = supportSQLiteDatabase.getPath();
+                if (path != null) {
+                    deleteDatabaseFile(path);
+                    return;
+                }
+                return;
+            }
+            List<Pair<String, String>> attachedDbs = null;
+            try {
+                try {
+                    attachedDbs = supportSQLiteDatabase.getAttachedDbs();
+                } catch (SQLiteException unused) {
+                }
+                try {
+                    supportSQLiteDatabase.close();
+                } catch (IOException unused2) {
+                }
+                if (attachedDbs != null) {
+                    return;
+                }
+            } finally {
+                if (attachedDbs != null) {
+                    Iterator<T> it = attachedDbs.iterator();
+                    while (it.hasNext()) {
+                        Object obj = ((Pair) it.next()).second;
+                        f0.o(obj, "second");
+                        deleteDatabaseFile((String) obj);
+                    }
+                } else {
+                    String path2 = supportSQLiteDatabase.getPath();
+                    if (path2 != null) {
+                        deleteDatabaseFile(path2);
+                    }
+                }
+            }
+        }
+
+        public void onDowngrade(@NotNull SupportSQLiteDatabase supportSQLiteDatabase, int i9, int i10) {
+            f0.p(supportSQLiteDatabase, "db");
+            throw new SQLiteException("Can't downgrade database from version " + i9 + " to " + i10);
+        }
+
+        public void onOpen(@NotNull SupportSQLiteDatabase supportSQLiteDatabase) {
+            f0.p(supportSQLiteDatabase, "db");
+        }
+
+        public Callback(int i9) {
+            this.version = i9;
+        }
+    }
+
+    /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+    public static final class Configuration {
+
+        @NotNull
+        public static final Companion Companion = new Companion(null);
+
+        @g
+        public final boolean allowDataLossOnRecovery;
+
+        @g
+        @NotNull
+        public final Callback callback;
+
+        @g
+        @NotNull
+        public final Context context;
+
+        @g
+        @Nullable
+        public final String name;
+
+        @g
+        public final boolean useNoBackupDirectory;
+
+        /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+        @t0({"SMAP\nSupportSQLiteOpenHelper.android.kt\nKotlin\n*S Kotlin\n*F\n+ 1 SupportSQLiteOpenHelper.android.kt\nandroidx/sqlite/db/SupportSQLiteOpenHelper$Configuration$Builder\n+ 2 fake.kt\nkotlin/jvm/internal/FakeKt\n*L\n1#1,366:1\n1#2:367\n*E\n"})
+        public static class Builder {
+            private boolean allowDataLossOnRecovery;
+
+            @Nullable
+            private Callback callback;
+
+            @NotNull
+            private final Context context;
+
+            @Nullable
+            private String name;
+            private boolean useNoBackupDirectory;
+
+            public Builder(@NotNull Context context) {
+                f0.p(context, "context");
+                this.context = context;
+            }
+
+            @NotNull
+            public Builder allowDataLossOnRecovery(boolean z9) {
+                this.allowDataLossOnRecovery = z9;
+                return this;
+            }
+
+            @NotNull
+            public Configuration build() {
+                String str;
+                Callback callback = this.callback;
+                if (callback == null) {
+                    throw new IllegalArgumentException("Must set a callback to create the configuration.");
+                }
+                if (this.useNoBackupDirectory && ((str = this.name) == null || str.length() == 0)) {
+                    throw new IllegalArgumentException("Must set a non-null database name to a configuration that uses the no backup directory.");
+                }
+                return new Configuration(this.context, this.name, callback, this.useNoBackupDirectory, this.allowDataLossOnRecovery);
+            }
+
+            @NotNull
+            public Builder callback(@NotNull Callback callback) {
+                f0.p(callback, "callback");
+                this.callback = callback;
+                return this;
+            }
+
+            @NotNull
+            public Builder name(@Nullable String str) {
+                this.name = str;
+                return this;
+            }
+
+            @NotNull
+            public Builder noBackupDirectory(boolean z9) {
+                this.useNoBackupDirectory = z9;
+                return this;
+            }
+        }
+
+        /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+        public static final class Companion {
+            public /* synthetic */ Companion(DefaultConstructorMarker defaultConstructorMarker) {
+                this();
+            }
+
+            private Companion() {
+            }
+
+            @o
+            @NotNull
+            public final Builder builder(@NotNull Context context) {
+                f0.p(context, "context");
+                return new Builder(context);
+            }
+        }
+
+        public Configuration(@NotNull Context context, @Nullable String str, @NotNull Callback callback, boolean z9, boolean z10) {
+            f0.p(context, "context");
+            f0.p(callback, "callback");
+            this.context = context;
+            this.name = str;
+            this.callback = callback;
+            this.useNoBackupDirectory = z9;
+            this.allowDataLossOnRecovery = z10;
+        }
+
+        @o
+        @NotNull
+        public static final Builder builder(@NotNull Context context) {
+            return Companion.builder(context);
+        }
+
+        public /* synthetic */ Configuration(Context context, String str, Callback callback, boolean z9, boolean z10, int i9, DefaultConstructorMarker defaultConstructorMarker) {
+            this(context, str, callback, (i9 & 8) != 0 ? false : z9, (i9 & 16) != 0 ? false : z10);
+        }
+    }
+
+    /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+    public interface Factory {
+        @NotNull
+        SupportSQLiteOpenHelper create(@NotNull Configuration configuration);
+    }
+
+    @Override // java.io.Closeable, java.lang.AutoCloseable
+    void close();
+
+    @Nullable
+    String getDatabaseName();
+
+    @NotNull
+    SupportSQLiteDatabase getReadableDatabase();
+
+    @NotNull
+    SupportSQLiteDatabase getWritableDatabase();
+
+    void setWriteAheadLoggingEnabled(boolean z9);
+}

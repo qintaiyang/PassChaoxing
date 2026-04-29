@@ -1,0 +1,104 @@
+package org.scilab.forge.jlatexmath;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes2.dex */
+public class UnderOverAtom extends Atom {
+    private final Atom base;
+    private final Atom over;
+    private final boolean overScriptSize;
+    private final float overSpace;
+    private final int overUnit;
+    private final Atom under;
+    private final boolean underScriptSize;
+    private final float underSpace;
+    private final int underUnit;
+
+    public UnderOverAtom(Atom atom, Atom atom2, int i11, float f11, boolean z11, boolean z12) throws InvalidUnitException {
+        SpaceAtom.checkUnit(i11);
+        this.base = atom;
+        if (z12) {
+            this.under = null;
+            this.underSpace = 0.0f;
+            this.underUnit = 0;
+            this.underScriptSize = false;
+            this.over = atom2;
+            this.overUnit = i11;
+            this.overSpace = f11;
+            this.overScriptSize = z11;
+            return;
+        }
+        this.under = atom2;
+        this.underUnit = i11;
+        this.underSpace = f11;
+        this.underScriptSize = z11;
+        this.overSpace = 0.0f;
+        this.over = null;
+        this.overUnit = 0;
+        this.overScriptSize = false;
+    }
+
+    private static Box changeWidth(Box box, float f11) {
+        return (box == null || Math.abs(f11 - box.getWidth()) <= 1.0E-7f) ? box : new HorizontalBox(box, f11, 2);
+    }
+
+    @Override // org.scilab.forge.jlatexmath.Atom
+    public Box createBox(TeXEnvironment teXEnvironment) {
+        Box boxCreateBox;
+        Atom atom = this.base;
+        Box strutBox = atom == null ? new StrutBox(0.0f, 0.0f, 0.0f, 0.0f) : atom.createBox(teXEnvironment);
+        float width = strutBox.getWidth();
+        Atom atom2 = this.over;
+        Box boxCreateBox2 = null;
+        if (atom2 != null) {
+            boxCreateBox = atom2.createBox(this.overScriptSize ? teXEnvironment.subStyle() : teXEnvironment);
+            width = Math.max(width, boxCreateBox.getWidth());
+        } else {
+            boxCreateBox = null;
+        }
+        Atom atom3 = this.under;
+        if (atom3 != null) {
+            boxCreateBox2 = atom3.createBox(this.underScriptSize ? teXEnvironment.subStyle() : teXEnvironment);
+            width = Math.max(width, boxCreateBox2.getWidth());
+        }
+        VerticalBox verticalBox = new VerticalBox();
+        teXEnvironment.setLastFontId(strutBox.getLastFontId());
+        if (this.over != null) {
+            verticalBox.add(changeWidth(boxCreateBox, width));
+            verticalBox.add(new SpaceAtom(this.overUnit, 0.0f, this.overSpace, 0.0f).createBox(teXEnvironment));
+        }
+        Box boxChangeWidth = changeWidth(strutBox, width);
+        verticalBox.add(boxChangeWidth);
+        float height = (verticalBox.getHeight() + verticalBox.getDepth()) - boxChangeWidth.getDepth();
+        if (this.under != null) {
+            verticalBox.add(new SpaceAtom(this.overUnit, 0.0f, this.underSpace, 0.0f).createBox(teXEnvironment));
+            verticalBox.add(changeWidth(boxCreateBox2, width));
+        }
+        verticalBox.setDepth((verticalBox.getHeight() + verticalBox.getDepth()) - height);
+        verticalBox.setHeight(height);
+        return verticalBox;
+    }
+
+    @Override // org.scilab.forge.jlatexmath.Atom
+    public int getLeftType() {
+        return this.base.getLeftType();
+    }
+
+    @Override // org.scilab.forge.jlatexmath.Atom
+    public int getRightType() {
+        return this.base.getRightType();
+    }
+
+    public UnderOverAtom(Atom atom, Atom atom2, int i11, float f11, boolean z11, Atom atom3, int i12, float f12, boolean z12) throws InvalidUnitException {
+        SpaceAtom.checkUnit(i11);
+        SpaceAtom.checkUnit(i12);
+        this.base = atom;
+        this.under = atom2;
+        this.underUnit = i11;
+        this.underSpace = f11;
+        this.underScriptSize = z11;
+        this.over = atom3;
+        this.overUnit = i12;
+        this.overSpace = f12;
+        this.overScriptSize = z12;
+    }
+}

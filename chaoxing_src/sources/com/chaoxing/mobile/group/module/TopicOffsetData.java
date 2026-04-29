@@ -1,0 +1,156 @@
+package com.chaoxing.mobile.group.module;
+
+import android.os.Parcel;
+import android.os.Parcelable;
+import com.chaoxing.mobile.group.GroupPraise;
+import com.chaoxing.mobile.group.TopicFolder;
+import com.chaoxing.mobile.group.UserAuth;
+import java.util.ArrayList;
+import java.util.List;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes5.dex */
+public class TopicOffsetData<T> implements Parcelable {
+    public static final Parcelable.Creator<TopicOffsetData> CREATOR = new C14192a();
+    private int allCount;
+    private GroupPraise circle;
+    private List<TopicFolder> folder_list;
+    private int lastPage;
+    private String lastValue;
+    private List<T> list;
+    private int pageSize;
+    private List<String> segWords;
+    private long update_time;
+    private UserAuth userAuth;
+
+    /* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+    /* renamed from: com.chaoxing.mobile.group.module.TopicOffsetData$a */
+    public class C14192a implements Parcelable.Creator<TopicOffsetData> {
+        @Override // android.os.Parcelable.Creator
+        /* renamed from: a, reason: merged with bridge method [inline-methods] */
+        public TopicOffsetData createFromParcel(Parcel source) {
+            return new TopicOffsetData(source);
+        }
+
+        @Override // android.os.Parcelable.Creator
+        /* renamed from: b, reason: merged with bridge method [inline-methods] */
+        public TopicOffsetData[] newArray(int size) {
+            return new TopicOffsetData[size];
+        }
+    }
+
+    public TopicOffsetData() {
+    }
+
+    @Override // android.os.Parcelable
+    public int describeContents() {
+        return 0;
+    }
+
+    public TopicOffsetData(Parcel in2) {
+        this.list = new ArrayList();
+        this.allCount = in2.readInt();
+        this.lastValue = in2.readString();
+        this.pageSize = in2.readInt();
+        this.lastPage = in2.readInt();
+        this.update_time = in2.readLong();
+        this.circle = (GroupPraise) in2.readSerializable();
+        this.folder_list = in2.createTypedArrayList(TopicFolder.CREATOR);
+        this.userAuth = (UserAuth) in2.readParcelable(UserAuth.class.getClassLoader());
+        this.segWords = in2.createStringArrayList();
+    }
+
+    public int getAllCount() {
+        return this.allCount;
+    }
+
+    public GroupPraise getCircle() {
+        return this.circle;
+    }
+
+    public List<TopicFolder> getFolder_list() {
+        return this.folder_list;
+    }
+
+    public int getLastPage() {
+        return this.lastPage;
+    }
+
+    public String getLastValue() {
+        return this.lastValue;
+    }
+
+    public List<T> getList() {
+        return this.list;
+    }
+
+    public int getPageSize() {
+        return this.pageSize;
+    }
+
+    public List<String> getSegWords() {
+        return this.segWords;
+    }
+
+    public long getUpdate_time() {
+        return this.update_time;
+    }
+
+    public UserAuth getUserAuth() {
+        return this.userAuth;
+    }
+
+    public void setAllCount(int allCount) {
+        this.allCount = allCount;
+    }
+
+    public void setCircle(GroupPraise circle) {
+        this.circle = circle;
+    }
+
+    public void setFolder_list(List<TopicFolder> folder_list) {
+        this.folder_list = folder_list;
+    }
+
+    public void setLastPage(int lastPage) {
+        this.lastPage = lastPage;
+    }
+
+    public void setLastValue(String lastValue) {
+        this.lastValue = lastValue;
+    }
+
+    public void setList(List<T> list) {
+        this.list = list;
+    }
+
+    public void setPageSize(int pageSize) {
+        this.pageSize = pageSize;
+    }
+
+    public void setSegWords(List<String> segWords) {
+        this.segWords = segWords;
+    }
+
+    public void setUpdate_time(long update_time) {
+        this.update_time = update_time;
+    }
+
+    public void setUserAuth(UserAuth userAuth) {
+        this.userAuth = userAuth;
+    }
+
+    @Override // android.os.Parcelable
+    public void writeToParcel(Parcel dest, int flags) {
+        dest.writeList(this.list);
+        dest.writeInt(this.allCount);
+        dest.writeString(this.lastValue);
+        dest.writeInt(this.pageSize);
+        dest.writeInt(this.lastPage);
+        dest.writeLong(this.update_time);
+        dest.writeSerializable(this.circle);
+        dest.writeTypedList(this.folder_list);
+        dest.writeParcelable(this.userAuth, flags);
+        dest.writeStringList(this.segWords);
+    }
+}

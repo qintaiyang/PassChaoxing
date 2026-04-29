@@ -1,0 +1,274 @@
+package p589fy;
+
+import com.hjq.shape.C27200R;
+import p034ay.C2821e;
+import p034ay.InterfaceC2822f;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* renamed from: fy.m */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes8.dex */
+public final class C33190m implements InterfaceC2822f {
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: C */
+    public int mo2982C() {
+        return C27200R.styleable.ShapeView_shape_ringInnerRadiusSize;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: D */
+    public int mo2983D() {
+        return C27200R.styleable.ShapeView_shape_radiusInTopRight;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: F */
+    public int mo2984F() {
+        return C27200R.styleable.ShapeView_shape_radiusInTopLeft;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: G */
+    public int mo2985G() {
+        return C27200R.styleable.ShapeView_shape_strokeGradientColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: H */
+    public int mo2986H() {
+        return C27200R.styleable.ShapeView_shape_solidGradientStartColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: I */
+    public int mo2987I() {
+        return C27200R.styleable.ShapeView_shape_solidGradientCenterColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: J */
+    public int mo2988J() {
+        return C27200R.styleable.ShapeView_shape_strokeDashGap;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: L */
+    public int mo2989L() {
+        return C27200R.styleable.ShapeView_shape_shadowSize;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: M */
+    public int mo2990M() {
+        return C27200R.styleable.ShapeView_shape_width;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: N */
+    public int mo2991N() {
+        return C27200R.styleable.ShapeView_shape_solidDisabledColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: R */
+    public int mo2992R() {
+        return C27200R.styleable.ShapeView_shape_ringThicknessRatio;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: S */
+    public int mo2993S() {
+        return C27200R.styleable.ShapeView_shape_strokeColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: T */
+    public int mo2994T() {
+        return C27200R.styleable.ShapeView_shape_shadowOffsetX;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: U */
+    public int mo2995U() {
+        return C27200R.styleable.ShapeView_shape_radiusInBottomRight;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: V */
+    public int mo2996V() {
+        return C27200R.styleable.ShapeView_shape_strokePressedColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: W */
+    public int mo2997W() {
+        return C27200R.styleable.ShapeView_shape_strokeGradientCenterColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: X */
+    public int mo2998X() {
+        return C27200R.styleable.ShapeView_shape_solidGradientRadius;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: Y */
+    public int mo2999Y() {
+        return C27200R.styleable.ShapeView_shape_solidSelectedColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: Z */
+    public int mo3000Z() {
+        return C27200R.styleable.ShapeView_shape_solidGradientEndColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: a */
+    public int mo3001a() {
+        return C27200R.styleable.ShapeView_shape_solidGradientCenterX;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: a0 */
+    public int mo3002a0() {
+        return C27200R.styleable.ShapeView_shape_height;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: b */
+    public int mo3003b() {
+        return C27200R.styleable.ShapeView_shape_strokeSelectedColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: b0 */
+    public int mo3004b0() {
+        return C27200R.styleable.ShapeView_shape_solidPressedColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: c */
+    public int mo3005c() {
+        return C27200R.styleable.ShapeView_shape_solidGradientOrientation;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: d0 */
+    public int mo3006d0() {
+        return C27200R.styleable.ShapeView_shape_radius;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: e0 */
+    public int mo3008e0() {
+        return C27200R.styleable.ShapeView_shape_ringInnerRadiusRatio;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: f */
+    public int mo3009f() {
+        return C27200R.styleable.ShapeView_shape_type;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: g0 */
+    public int mo3011g0() {
+        return C27200R.styleable.ShapeView_shape_strokeGradientOrientation;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: h */
+    public int mo3012h() {
+        return C27200R.styleable.ShapeView_shape_solidFocusedColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: h0 */
+    public int mo3013h0() {
+        return C27200R.styleable.ShapeView_shape_solidColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: i */
+    public int mo3014i() {
+        return C27200R.styleable.ShapeView_shape_ringThicknessSize;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: j */
+    public int mo3015j() {
+        return C27200R.styleable.ShapeView_shape_lineGravity;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: k */
+    public int mo3016k() {
+        return C27200R.styleable.ShapeView_shape_strokeGradientStartColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: l */
+    public int mo3017l() {
+        return C27200R.styleable.ShapeView_shape_radiusInBottomLeft;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: n */
+    public int mo3018n() {
+        return C27200R.styleable.ShapeView_shape_strokeDashSize;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: o */
+    public int mo3019o() {
+        return C27200R.styleable.ShapeView_shape_strokeFocusedColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: p */
+    public int mo3020p() {
+        return C27200R.styleable.ShapeView_shape_solidGradientType;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: r */
+    public int mo3021r() {
+        return C27200R.styleable.ShapeView_shape_strokeDisabledColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: t */
+    public int mo3022t() {
+        return C27200R.styleable.ShapeView_shape_solidGradientCenterY;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: u */
+    public int mo3023u() {
+        return C27200R.styleable.ShapeView_shape_shadowOffsetY;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: w */
+    public int mo3024w() {
+        return C27200R.styleable.ShapeView_shape_strokeSize;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: y */
+    public int mo3025y() {
+        return C27200R.styleable.ShapeView_shape_shadowColor;
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: e */
+    public /* synthetic */ int mo3007e() {
+        return C2821e.m2981b(this);
+    }
+
+    @Override // p034ay.InterfaceC2822f
+    /* renamed from: f0 */
+    public /* synthetic */ int mo3010f0() {
+        return C2821e.m2980a(this);
+    }
+}

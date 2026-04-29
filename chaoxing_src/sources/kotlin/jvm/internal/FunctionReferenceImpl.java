@@ -1,0 +1,23 @@
+package kotlin.jvm.internal;
+
+import kotlin.InterfaceC35332b1;
+import kotlin.reflect.InterfaceC35725d;
+import kotlin.reflect.InterfaceC35737h;
+
+/* compiled from: r8-map-id-5c45a4725bc07818a278d560ba587d49447d32c9992b902a74852cdc24388d66 */
+/* loaded from: e:\data\nixiang\bcaced35f6023ce2e9ab8c75e923ba45\classes10.dex */
+public class FunctionReferenceImpl extends FunctionReference {
+    public FunctionReferenceImpl(int i11, InterfaceC35737h interfaceC35737h, String str, String str2) {
+        super(i11, CallableReference.NO_RECEIVER, ((InterfaceC35670s) interfaceC35737h).mo144319c(), str, str2, !(interfaceC35737h instanceof InterfaceC35725d) ? 1 : 0);
+    }
+
+    @InterfaceC35332b1(version = "1.4")
+    public FunctionReferenceImpl(int i11, Class cls, String str, String str2, int i12) {
+        super(i11, CallableReference.NO_RECEIVER, cls, str, str2, i12);
+    }
+
+    @InterfaceC35332b1(version = "1.4")
+    public FunctionReferenceImpl(int i11, Object obj, Class cls, String str, String str2, int i12) {
+        super(i11, obj, cls, str, str2, i12);
+    }
+}
